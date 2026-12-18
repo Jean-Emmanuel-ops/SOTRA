@@ -1,0 +1,348 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --vert-sotra: #3fc12d;
+    --vert-action: #1c8c24;
+    --violet-sotra: #4b1c8c;
+    --violet-clair: #6d28d9;
+    --violet-surface: #f1ecfa;
+    --noir-sotra: #1b1033;
+    --blanc: #ffffff;
+    --fond-entete: #f7f4fc;
+    --gris-texte: #544b66;
+    --gris-bordure: #e5dcf5;
+    --accent: #eaf8e8;
+    --muted: #f4f0fa;
+    --alerte: #c8321e;
+    --attention: #f2a900;
+  }
+
+  .dark {
+    --blanc: #110c1c;
+    --fond-entete: #1a1229;
+    --violet-surface: #231838;
+    --noir-sotra: #f4f1fa;
+    --gris-texte: #b9b0cb;
+    --gris-bordure: #2f2247;
+    --accent: #182e17;
+    --muted: #1b132b;
+  }
+
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    background-color: var(--blanc);
+    color: var(--noir-sotra);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Leaflet map refinements for light & dark mode */
+.leaflet-container {
+  font-family: var(--font-body);
+  z-index: 10;
+}
+
+.leaflet-popup-content {
+  margin: 10px 12px;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+}
+
+.dark .leaflet-tile-pane {
+  filter: brightness(0.84) contrast(1.06) saturate(0.85);
+}
+
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip {
+  background-color: #18181b;
+  color: #f2f2f4;
+  border: 1px solid #2c2c30;
+}
+
+.dark .leaflet-control-zoom a {
+  background-color: #18181b;
+  color: #f2f2f4;
+  border-color: #2c2c30;
+}
+
+.dark .leaflet-control-zoom a:hover {
+  background-color: #27272a;
+}
+
+.dark .leaflet-control-attribution {
+  background-color: rgba(18, 18, 20, 0.82);
+  color: #b4b4b8;
+}
+
+.dark .leaflet-control-attribution a {
+  color: #78ac2e;
+}
+
+/* Subtle settling transitions within <=200ms */
+.sotra-transition {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes sotraPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sotra-page-enter {
+  animation: sotraPageEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sotraSlideNext {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.sotra-slide-next {
+  animation: sotraSlideNext 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sotraSlidePrev {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.sotra-slide-prev {
+  animation: sotraSlidePrev 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes sotraSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.sotra-spin-reverse {
+  animation: sotraSpinReverse 1.6s linear infinite;
+}
+
+@keyframes sotraToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sotra-toast-in {
+  animation: sotraToastIn 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes sotraMascotFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  35% {
+    transform: translateY(-4px) rotate(-1.2deg);
+  }
+  70% {
+    transform: translateY(-1px) rotate(1.2deg);
+  }
+}
+
+.sotra-mascot-float {
+  animation: sotraMascotFloat 3.2s ease-in-out infinite;
+}
+
+@keyframes sotraMascotWave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  18% {
+    transform: rotate(-28deg);
+  }
+  36% {
+    transform: rotate(10deg);
+  }
+  54% {
+    transform: rotate(-24deg);
+  }
+  72% {
+    transform: rotate(8deg);
+  }
+}
+
+.sotra-mascot-wave {
+  transform-origin: 76% 62%;
+  animation: sotraMascotWave 2.1s ease-in-out infinite;
+}
+
+@keyframes sotraMascotWaveFast {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  25% {
+    transform: rotate(-36deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+  75% {
+    transform: rotate(-32deg);
+  }
+}
+
+.sotra-mascot-wave-fast {
+  transform-origin: 76% 62%;
+  animation: sotraMascotWaveFast 0.85s ease-in-out infinite;
+}
+
+@keyframes sotraMascotBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.12);
+  }
+}
+
+.sotra-mascot-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sotraMascotBlink 4.4s ease-in-out infinite;
+}
+
+@keyframes sotraMascotTalk {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.65);
+  }
+}
+
+.sotra-mascot-talk {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sotraMascotTalk 0.28s ease-in-out infinite;
+}
+
+@keyframes sotraPulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(21, 138, 28, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 11px rgba(21, 138, 28, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(21, 138, 28, 0);
+  }
+}
+
+.sotra-pulse-ring {
+  animation: sotraPulseRing 1.9s ease-out infinite;
+}
+
+@keyframes sotraStepFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sotra-step-fade {
+  animation: sotraStepFade 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes sotraFlowStripe {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 28px;
+  }
+}
+
+.sotra-flow-stripe {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.28) 45%,
+    transparent 45%,
+    transparent 100%
+  );
+  background-size: 100% 14px;
+  animation: sotraFlowStripe 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

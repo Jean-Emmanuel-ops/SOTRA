@@ -1,0 +1,11 @@
+{
+  "name": "Remix Akwaba SOTRA Urban Mobility",
+  "description": "Modern Abidjan public transport app featuring interactive mapping, real station photos, and visual stop recognition for commuters.",
+  "requestFramePermissions": [
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
